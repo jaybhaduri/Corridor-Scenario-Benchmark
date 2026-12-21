@@ -1,0 +1,146 @@
+# Corridor scenario benchmark: protocol parameters.
+# Identical to the TimesFM corridor test's protocol for data, events, windows, fingerprint,
+# thresholds, baselines and criteria. Not pre-registered.
+[study]
+title = "Scenario generators on the Bab el-Mandeb-Suez-Cape corridor (not pre-registered)"
+short_name = "corridor-scenario-benchmark"
+registry = "none"
+base_seed = 20261216          # same as the TimesFM test, so baseline paths are identical
+
+[data]
+# IMF PortWatch daily chokepoint transit calls (AIS-derived), ArcGIS feature service.
+query_url = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query"
+history_start = "2019-01-01"
+history_end = "2026-09-30"   # E4 window ends 2026-09-27; later revisions are ignored
+page_size = 1000
+# PortWatch ids, verified against portname at download (substring match, case-insensitive)
+[data.chokepoints]
+bab_el_mandeb = { portid = "chokepoint4", name_contains = "bab" }
+suez          = { portid = "chokepoint1", name_contains = "suez" }
+cape          = { portid = "chokepoint7", name_contains = "cape" }
+
+[streams]
+# Primary stream for every criterion: Bab el-Mandeb, all vessels (n_total).
+primary = { chokepoint = "bab_el_mandeb", column = "n_total" }
+# S4 dark-transit sensitivity: Bab el-Mandeb, non-tanker vessels (n_total - n_tanker).
+non_tanker = { chokepoint = "bab_el_mandeb", column = "n_total_minus_tanker" }
+
+[models]
+# Scored model for the verdict, then reference arms. Paths for all of them are in paths/.
+primary = "phinn2"
+baselines = ["jump_diffusion", "block_bootstrap"]
+others = ["phinn2_gatefix", "phinn2_sev_only", "timesfm", "timesfm25"]
+
+[models.labels]
+phinn2 = "PHINN-2 (as run; verdict arm)"
+phinn2_gatefix = "PHINN-2, topology-gate fix (post-hoc, exploratory)"
+phinn2_sev_only = "PHINN-2 severity-only ablation"
+jump_diffusion = "Jump-diffusion baseline"
+block_bootstrap = "Block-bootstrap baseline"
+timesfm = "TimesFM 3.0"
+timesfm25 = "TimesFM 2.5"
+
+[s2]
+# PHINN-2 coupling flag, fixed before any E4 forecast: fires if at least half the day-7 paths have
+# Bab el-Mandeb mean (days 8-67) <= 90% of its pre-event mean AND Cape mean >= 105%.
+bem_max = 0.90
+cape_min = 1.05
+share = 0.50
+
+[generation]
+n_paths = 1000
+horizon_days = 60
+conditioning_days = 7         # data through onset + 7 days (day 0..7 inclusive)
+# TimesFM gives deciles, not paths. Paths are drawn by one-day ancestral sampling:
+# forecast day t+1 deciles from context, draw u~U(0,1), invert the piecewise-linear
+# quantile function (linear tail extrapolation below q10 / above q90), clip at 0,
+# append the draw to that path's context, repeat for 60 days.
+sampler = "ancestral_one_step_quantile_inversion"
+
+[baselines.jump_diffusion]
+# Mean-reverting (OU) jump-diffusion on log1p(daily transits).
+fit_window_days = 365         # last 365 days of the identical context
+jump_threshold_mad = 4.0      # |residual| > 4 * 1.4826 * MAD is a jump
+start_level = "mean_conditioning"   # mean of days 0..7
+
+[baselines.block_bootstrap]
+# Ratio block bootstrap from pre-2023 history: x_t / trailing-28-day mean,
+# resampled in contiguous 7-day blocks, multiplied by the start level.
+history_start = "2019-01-01"
+history_end = "2022-12-31"
+block_days = 7
+trailing_mean_days = 28
+start_level = "mean_conditioning"
+
+[topology]
+# Fingerprint = 0-dim sublevel + superlevel persistence diagrams of the 60-day
+# window, after dividing by the pre-event 90-day mean and a 7-day trailing mean
+# (the first 6 values of the trailing mean use the last 6 observed conditioning days).
+baseline_days = 90
+smooth_days = 7
+distance = "wasserstein1_linf"   # W1(sub) + W1(super)
+# Match threshold tau, set from E0 only, before any model is run:
+# tau = tau_fraction * d(E0 real 60-day window, E0 pre-event 60-day window).
+tau_fraction = 0.5
+# Persistence features smaller than eps (in units of the pre-event mean) are noise
+# and are dropped before comparing diagrams.
+persistence_eps = 0.10
+# Noise floor, per run, fixed before generation: tau_run = max(tau_E0, q-th
+# percentile of d(observed window, noise replicates of it)). Replicates = centred
+# 7-day trend of the observed window x daily noise ratios resampled from that
+# run's own pre-event 90 days. Without this floor a model that knew the true
+# trend would still fail P1 on low-traffic events, purely because of count noise.
+noise_floor_replicates = 500
+noise_floor_quantile = 0.90
+
+[criteria]
+P1_min_share = 0.20           # share of 1,000 paths with d <= tau, on E4
+P2_band = [0.05, 0.95]
+P2_min_share_days = 0.80      # share of 60 real days inside band, on E4
+P3 = "Primary model P1 and P2 strictly higher than both baselines on E4"
+S1_band = [0.10, 0.90]
+S1_restore_fraction = 0.80    # 7-day trailing mean regains 80% of pre-event 90-day mean
+S3_min_events = 2             # P1-P3 all met on >= 2 of E1, E2, E3
+
+# ---- Events. Onset rule: attack events = first confirmed attack (UKMTO, cross-checked
+# ---- with ACLED); E2/E3 = date the defining event took effect.
+[[events]]
+id = "E0"
+name = "Original Houthi campaign onset"
+onset = "2023-11-19"
+role = "calibration"          # sets tau only; never forecast
+
+[[events]]
+id = "E1"
+name = "Magic Seas and Eternity C sunk"
+onset = "2025-07-06"
+role = "robustness"
+
+[[events]]
+id = "E2"
+name = "Houthi attacks pause after Gaza ceasefire takes effect"
+onset = "2025-10-10"
+role = "robustness"
+
+[[events]]
+id = "E3"
+name = "Iran war begins; Hormuz largely shut; Saudi exports pivot to Yanbu"
+onset = "2026-02-28"
+role = "robustness"
+
+[[events]]
+id = "E4"
+name = "Houthi attacks on Saudi-linked shipping resume (Encelia strike)"
+onset = "2026-07-22"
+role = "primary"
+
+# Sensitivity runs on E4 onset, reported outside the verdict.
+[[sensitivity]]
+id = "E4_onset_0705"
+base = "E4"
+onset = "2026-07-05"
+
+[[sensitivity]]
+id = "E4_onset_0720"
+base = "E4"
+onset = "2026-07-20"
