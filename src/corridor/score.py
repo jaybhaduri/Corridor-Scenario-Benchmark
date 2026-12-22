@@ -1,4 +1,4 @@
-"""Thresholds, criteria and verdict. The logic is the TimesFM corridor test's frozen scorer
+"""Thresholds, criteria and verdict. The logic is the authors' earlier TimesFM evaluation's frozen scorer
 (pipeline.calibrate / pipeline.score), generalised so any model in paths/ can be the primary."""
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def score_all(cfg, streams, thresholds) -> dict:
 
 
 def verdict(cfg, runs, model) -> dict:
-    """Annex A rule with `model` as the model under test."""
+    """Verdict rule with `model` as the primary model."""
     c = cfg["criteria"]
     bl = cfg["models"]["baselines"]
 

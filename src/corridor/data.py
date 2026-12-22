@@ -115,7 +115,7 @@ def stream(cfg: dict, streams: dict, name: str) -> pd.Series:
 
 
 def synthetic_snapshot(cfg: dict, path: Path, seed: int = 0) -> Path:
-    """Fake data with crisis-like drops at each onset. Used only by smoke tests."""
+    """Fake data with crisis-like drops at each onset. Used only by smoke checks."""
     rng = np.random.default_rng(seed)
     d = cfg["data"]
     idx = pd.date_range(d["history_start"], d["history_end"], freq="D")

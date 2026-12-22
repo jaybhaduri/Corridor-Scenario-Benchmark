@@ -1,4 +1,4 @@
-"""Shared paths, config loading, hashing and date helpers (from the TimesFM corridor test)."""
+"""Shared paths, config loading, hashing and date helpers (from the authors' earlier TimesFM evaluation)."""
 from __future__ import annotations
 
 import hashlib

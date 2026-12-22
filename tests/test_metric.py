@@ -1,4 +1,4 @@
-"""Sanity checks on the scoring metric (from the TimesFM corridor test). Run: python -m pytest -q"""
+"""Sanity checks on the scoring metric (from the authors' earlier TimesFM evaluation). Run: python -m pytest -q"""
 import sys
 from pathlib import Path
 

@@ -4,7 +4,7 @@ Scenario generators scored on how well they cover real 60-day shipping disruptio
 
 **Read the findings in [BRIEF.md](BRIEF.md).** Full tables: [results/RESULTS.md](results/RESULTS.md).
 
-> **Not pre-registered.** Data, events, thresholds, baselines and criteria follow a protocol written in October 2026, and PHINN-2's method was fixed before it forecast the out-of-sample event. The authors had already scored other models on that event, so the test was not blind. Nothing was filed with an external registry, and the authors did the scoring. Every path and the scorer are published so the scores can be checked.
+> **Not pre-registered.** Data, events, thresholds, baselines and criteria follow a protocol written in October 2026, and PHINN-2's method was fixed before it forecast the out-of-sample event. The authors had already scored other models on that event, so the evaluation was not blind. Nothing was filed with an external registry, and the authors did the scoring. Every path and the scorer are published so the scores can be checked.
 
 ## Reproduce (CPU, about 2 minutes)
 
@@ -34,7 +34,7 @@ python -m pytest -q
 
 | Key | Model | Notes |
 |---|---|---|
-| `phinn2` | PHINN-2 (extreme-value severity, persistence skeleton, Student-t flow, verifier) | Model under test. Training cutoff 2026-06-30 |
+| `phinn2` | PHINN-2 (extreme-value severity, persistence skeleton, Student-t flow, verifier) | Primary model. Training cutoff 2026-06-30 |
 | `phinn2_gatefix` | PHINN-2 with its topology gate's tolerance raised to a noise floor | Post-hoc, exploratory |
 | `phinn2_sev_only` | PHINN-2 with the skeleton replaced by severity alone | Ablation |
 | `jump_diffusion` | Mean-reverting jump-diffusion on log transits, fitted to the last 365 days | Baseline |

@@ -1,4 +1,4 @@
-# Can scenario generators cover a Red Sea shipping shock? Findings from one corridor test
+# Can scenario generators cover a Red Sea shipping shock? Findings from one corridor study
 
 Defense.Codes · December 2026 · Not pre-registered; self-scored with a published script
 
@@ -12,7 +12,7 @@ We scored three scenario generators (PHINN-2, TimesFM 3.0 and TimesFM 2.5) and t
 
 Every scenario path, the data and the scoring code are public, so anyone can check these numbers in about two minutes.
 
-## The test
+## The study
 
 - **Data:** IMF PortWatch daily AIS transit counts at Bab el-Mandeb, Suez and the Cape of Good Hope, 2019 to 30 September 2026.
 - **Task:** each model sees history up to day 7 after onset and generates 1,000 paths for days 8–67.
@@ -40,12 +40,12 @@ Every scenario path, the data and the scoring code are public, so anyone can che
 
 1. **The main error was assuming recovery.** Observed traffic averaged 27 transits a day against 36 before the event. The median paths of TimesFM, the jump-diffusion and the severity-only ablation averaged 34–35. PHINN-2's averaged 28 and the bootstrap's 29. Check what a scenario tool assumes about recovery before relying on its band.
 2. **Bigger models were not better.** With the same history as input, TimesFM 3.0 covered E4 less well than resampling 2019–2022 patterns around the first week's level. That is one event: on E3, TimesFM did better than the bootstrap.
-3. **Rerouting did not follow this time.** Over the 60 days, Bab el-Mandeb traffic ran at 0.75 of its pre-event mean, and Cape traffic was 0.94 of its own instead of rising. PHINN-2's rerouting flag fired, a false alarm. One possible reason is that much traffic had already diverted in 2023–24; this test does not establish the cause.
+3. **Rerouting did not follow this time.** Over the 60 days, Bab el-Mandeb traffic ran at 0.75 of its pre-event mean, and Cape traffic was 0.94 of its own instead of rising. PHINN-2's rerouting flag fired, a false alarm. One possible reason is that much traffic had already diverted in 2023–24; this study does not establish the cause.
 4. **Report a stream without tankers.** Tankers reportedly cross with AIS off more often now. The non-tanker stream gives noticeably different scores (PHINN-2 P2 90%, bootstrap P1 65%). Public AIS cannot count Bab el-Mandeb independently, so every result here is about the observable signal only.
 
 ## Findings for ML researchers
 
-1. **Calibrate every acceptance test against noise first.** PHINN-2's topology gate accepted only 2–25% of first-draw paths, because its tolerance (about 2 percentage points at typical severity) was below what count noise alone produces (median 6.6). Raising it to a noise floor stopped the false rerouting alarm but lowered E4 shape coverage to 13.7%. The verdict did not change, and the fix is post-hoc.
+1. **Calibrate every acceptance gate against noise first.** PHINN-2's topology gate accepted only 2–25% of first-draw paths, because its tolerance (about 2 percentage points at typical severity) was below what count noise alone produces (median 6.6). Raising it to a noise floor stopped the false rerouting alarm but lowered E4 shape coverage to 13.7%. The verdict did not change, and the fix is post-hoc.
 2. **The evidence on topology is mixed.** On E4 the full model, with the persistence skeleton and gate, beat the severity-only ablation on both measures (P1 19.9% against 0%, P2 92% against 75%). On E1–E3, which are in-sample, the ablation won on both measures every time. One out-of-sample event cannot settle which pattern holds.
 3. **Check that shape descriptors are not degenerate.** At first settings, 2,567 of 2,581 training windows had more troughs than the descriptor could hold, so the trough count carried no information.
 4. **Score level, range and shape separately.** The jump-diffusion's band was as wide as PHINN-2's on E4 (about 22 transits) but centred too high, so it covered 60% of days against 92%. The bootstrap was centred well but too narrow. A single score would hide this.
@@ -53,14 +53,14 @@ Every scenario path, the data and the scoring code are public, so anyone can che
 
 ## Limits
 
-- One out-of-sample event decides the verdict; this is a first test, not proof.
+- One out-of-sample event decides the verdict; this is a first study, not proof.
 - Not pre-registered and scored by the authors. Publishing every path and the scorer replaces independent scoring, but not prior registration.
-- The authors had already scored other models on E4 before adapting PHINN-2 to this corridor. PHINN-2 was not trained or tuned on E4, but the test was not blind.
+- The authors had already scored other models on E4 before adapting PHINN-2 to this corridor. PHINN-2 was not trained or tuned on E4, but the evaluation was not blind.
 - PHINN-2 also saw Suez and Cape traffic; the baselines and TimesFM saw only Bab el-Mandeb.
 - E1–E3 are in-sample for PHINN-2 and possibly for TimesFM 3.0.
 - PHINN-2's code and weights are not public. Their hashes are published, so a later release can be checked against what was run.
 
-The next step is a second, pre-registered test on a new event or corridor.
+The next step is a second, pre-registered study on a new event or corridor.
 
 ## Check it
 

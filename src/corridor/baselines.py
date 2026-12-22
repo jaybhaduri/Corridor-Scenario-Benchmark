@@ -1,4 +1,4 @@
-"""Baseline scenario generators, copied unchanged from the TimesFM corridor test
+"""Baseline scenario generators, copied unchanged from the authors' earlier TimesFM evaluation
 (src/corridor/models.py). The TimesFM samplers are not needed to re-score; TimesFM's
 paths are in paths/.
 

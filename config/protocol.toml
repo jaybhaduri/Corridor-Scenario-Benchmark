@@ -1,11 +1,11 @@
 # Corridor scenario benchmark: protocol parameters.
-# Identical to the TimesFM corridor test's protocol for data, events, windows, fingerprint,
+# Identical to the protocol of the authors' earlier TimesFM evaluation for data, events, windows, fingerprint,
 # thresholds, baselines and criteria. Not pre-registered.
 [study]
 title = "Scenario generators on the Bab el-Mandeb-Suez-Cape corridor (not pre-registered)"
 short_name = "corridor-scenario-benchmark"
 registry = "none"
-base_seed = 20261216          # same as the TimesFM test, so baseline paths are identical
+base_seed = 20261216          # same as the earlier TimesFM evaluation, so baseline paths are identical
 
 [data]
 # IMF PortWatch daily chokepoint transit calls (AIS-derived), ArcGIS feature service.
