@@ -10,7 +10,7 @@ Verdict rule: PASS if P1, P2 and P3 hold on E4 and P1–P3 hold on at least 2 of
 | TimesFM 3.0 | 1.4% | 61.7% | not met | 0 | **FAIL** |
 | TimesFM 2.5 | 2.5% | 68.3% | not met | 0 | **FAIL** |
 
-PHINN-2 (as run) is the pre-specified model under test. The gate-fix arm was made after E4 was scored and is exploratory. TimesFM rows apply the same rule to TimesFM for comparison.
+PHINN-2 (as run) is the model under test. The gate-fix arm was made after E4 was scored and is exploratory. TimesFM rows apply the same rule to TimesFM for comparison.
 
 ## Every run, every model
 

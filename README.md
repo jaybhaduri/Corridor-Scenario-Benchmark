@@ -1,10 +1,10 @@
 # Corridor Scenario Benchmark: Bab el-Mandeb–Suez–Cape, 2025–2026
 
-Scenario generators scored on how well they cover real 60-day shipping disruptions in the Red Sea corridor, using public AIS transit data. Five generators and two baselines, seven runs, 1,000 paths each, all scored by the same script.
+Scenario generators scored on how well they cover real 60-day shipping disruptions in the Red Sea corridor, using public AIS transit data. Seven model arms (three generators, two PHINN-2 variants and two baselines), seven runs, 1,000 paths each, all scored by the same script.
 
 **Read the findings in [BRIEF.md](BRIEF.md).** Full tables: [results/RESULTS.md](results/RESULTS.md).
 
-> **Not pre-registered.** Data, events, thresholds, baselines and criteria follow a protocol written in October 2026, and the method was fixed before the out-of-sample event was forecast. Nothing was filed with an external registry, and the authors did the scoring. Every path and the scorer are published so the scores can be checked.
+> **Not pre-registered.** Data, events, thresholds, baselines and criteria follow a protocol written in October 2026, and PHINN-2's method was fixed before it forecast the out-of-sample event. The authors had already scored other models on that event, so the test was not blind. Nothing was filed with an external registry, and the authors did the scoring. Every path and the scorer are published so the scores can be checked.
 
 ## Reproduce (CPU, about 2 minutes)
 
@@ -41,14 +41,14 @@ python -m pytest -q
 | `block_bootstrap` | 7-day blocks of transit ratios from 2019–2022, scaled to days 0–7 | Baseline |
 | `timesfm`, `timesfm25` | TimesFM 3.0 and 2.5, univariate, one-day ancestral sampling | Reference |
 
-Each model received only the history up to day 7 after onset. PHINN-2 also saw Suez and Cape. PHINN-2's code and trained weights are not public; `results/phinn2_hashes.json` holds their SHA-256 so a later release can be checked against the paths here.
+Each model received only the history up to day 7 after onset. PHINN-2 also saw Suez and Cape, so its inputs are not identical to the others'. PHINN-2's code and trained weights are not public; `results/phinn2_hashes.json` holds their SHA-256 so a later release can be checked against the paths here.
 
 ## Criteria
 
 - **P1:** share of paths whose fingerprint is within τ of the real 60 days. τ = max(half the E0 distance, a 90th-percentile count-noise floor for that run). Pass ≥ 20%.
 - **P2:** share of real days inside the 5–95% band. Pass ≥ 80%.
 - **P3:** beat both baselines on P1 and P2.
-- **S1:** observed restoration time (7-day mean back to 80% of the pre-event mean) inside the 10–90% range.
+- **S1:** observed restoration time (7-day mean back to 80% of the pre-event mean) inside the 10–90% range. It did not discriminate here: see the brief.
 - **S2:** coupling flag (PHINN-2 only).
 - **S3:** P1–P3 on at least 2 of E1–E3.
 - **S4:** P1 and P2 on the non-tanker stream.

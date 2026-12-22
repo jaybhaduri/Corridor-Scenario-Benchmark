@@ -100,7 +100,7 @@ def main():
         m = runs["E4"]["models"][k]
         L.append(f"| {lab[k]} | {pct(m['P1_shape_share'])} | {pct(m['P2_days_inside_share'])} | "
                  f"{'met' if v['E4']['P3_met'] else 'not met'} | {v['S3']['events_met']} | **{v['verdict']}** |")
-    L += ["", "PHINN-2 (as run) is the pre-specified model under test. The gate-fix arm was made after E4 was scored "
+    L += ["", "PHINN-2 (as run) is the model under test. The gate-fix arm was made after E4 was scored "
           "and is exploratory. TimesFM rows apply the same rule to TimesFM for comparison.", "",
           "## Every run, every model", "", "| Run | Model | P1 shape share | P2 days in 5–95% band | S1 range (days) | S1 met | S2 |",
           "|---|---|---|---|---|---|---|"]

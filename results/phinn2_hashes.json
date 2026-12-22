@@ -1,6 +1,5 @@
 {
- "note": "SHA-256 of the PHINN-2 corridor code and trained weights that produced paths/*__phinn2*.npy. The code and weights are not public; these hashes let a later release be checked against what was run.",
- "private_commit": "61be3f4dc9bb198c3b0dd0a27e30e5542dbf5e9f",
+ "note": "SHA-256 of the PHINN-2 corridor code and trained weights behind paths/*__phinn2*.npy. The code and weights are not public; these hashes let a later release be checked against what was run. The same weights were used for both runs.",
  "weights": {
   "non_tanker__phinn2__seed0.pt": "2d99ab461e256f0ca2398a682471ec50ec0f42cc997692e6f5af552839cde107",
   "non_tanker__phinn2__seed1.pt": "a7530f1a773090d6bae8ac89c63b18dc959407f48a6219e0b514937911c9dcb0",
@@ -15,15 +14,25 @@
   "primary__phinn2_sev_only__seed1.pt": "7fec9be2a5f22f22d94c20921685eb6815f216019e93ef2f75825d6b8f3bb957",
   "primary__phinn2_sev_only__seed2.pt": "1ea034a104b04832ddd74a5ea2928eb8f713d62a6a8556a1e0c3fca766f75a3b"
  },
- "code": {
+ "code_as_run": {
+  "config/protocol.toml": "4424b88e308b23125bd4fcd7c616a7c89165ada1725011ecdf2ea7ad907531fb",
+  "scripts/run.py": "4b30aaaae4f64699f43453ad6791321bbcbbbd19d00e4e343cc6d789741dfd9d",
+  "src/phinn2c/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/phinn2c/flow.py": "e2c2cc320e7039c3e635c5a33aa7df451f33fb8e6fa01684d76d845040fa134e",
+  "src/phinn2c/model.py": "4d1f25331129df0cfdf9fab65fc3bd7693a12b87a8f496723fdd38c4463c5e57",
+  "src/phinn2c/severity.py": "5e0dad80adfc184426e9a34d6ead61aa96ac417c318c71d015f2b7078be4f7a5",
+  "src/phinn2c/topo.py": "9393264e1317273e92caf9f407c20803dbc30f66d35cc57a94944938167b4fb6",
+  "src/phinn2c/windows.py": "08d666d9b241624d284ecd1a282c8575b56958077ab5d7a6d4ef0f9cce5d3206"
+ },
+ "code_gatefix": {
+  "config/protocol.toml": "f6cf03143c0c8dc39cf674f9f8739b1197fa9b02ab81b8fb6856f4bb8beac504",
+  "scripts/rerun_gatefix.py": "fbeb6660842d243d757c0bfed1255a1fe900b200cc55ca64b9ffa51ba2671537",
+  "scripts/run.py": "586b39d5711e7643040b320edbb54975b4c3a1a47f8497f9f0a119427a29d035",
   "src/phinn2c/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/phinn2c/flow.py": "e2c2cc320e7039c3e635c5a33aa7df451f33fb8e6fa01684d76d845040fa134e",
   "src/phinn2c/model.py": "7f6cb19819a26440b6db749d9dc756e64dcd2dbc2459a0f2ef342f80e0a61739",
   "src/phinn2c/severity.py": "5e0dad80adfc184426e9a34d6ead61aa96ac417c318c71d015f2b7078be4f7a5",
   "src/phinn2c/topo.py": "9393264e1317273e92caf9f407c20803dbc30f66d35cc57a94944938167b4fb6",
-  "src/phinn2c/windows.py": "08d666d9b241624d284ecd1a282c8575b56958077ab5d7a6d4ef0f9cce5d3206",
-  "scripts/run.py": "586b39d5711e7643040b320edbb54975b4c3a1a47f8497f9f0a119427a29d035",
-  "scripts/rerun_gatefix.py": "fbeb6660842d243d757c0bfed1255a1fe900b200cc55ca64b9ffa51ba2671537",
-  "config/protocol.toml": "f6cf03143c0c8dc39cf674f9f8739b1197fa9b02ab81b8fb6856f4bb8beac504"
+  "src/phinn2c/windows.py": "08d666d9b241624d284ecd1a282c8575b56958077ab5d7a6d4ef0f9cce5d3206"
  }
 }
